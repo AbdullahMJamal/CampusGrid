@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CampusGrid desk seed</title>
+  </head>
+  <body>
+    <p>Seeding demo desk…</p>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var userId = params.get("as") || "user-admin";
+        var next = params.get("next") || "/";
+        try {
+          localStorage.setItem("campusgrid-session", userId);
+        } catch (e) {}
+        // Brief settle helps headless screenshot pipelines persist the session before navigation.
+        setTimeout(function () {
+          location.replace(next);
+        }, 250);
+      })();
+    </script>
+  </body>
+</html>

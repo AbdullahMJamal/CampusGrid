@@ -1,0 +1,68 @@
+[
+  {
+    "id": "problem",
+    "png": "01-landing.png",
+    "vo": "On a secure campus Wi-Fi network, outsiders do not get online. Guests at a hackathon or workshop cannot just connect. Someone takes their MAC address to university IT and waits. That delay kills events.",
+    "caption": "Secure campus Wi-Fi — outsiders stay offline"
+  },
+  {
+    "id": "portal",
+    "png": "01-landing.png",
+    "vo": "CampusGrid is the desk for temporary internet access. Open the guest access portal. External guests take a pass. Students sign in. Sign up. Get approved. Get online.",
+    "caption": "CampusGrid — temporary internet access for events"
+  },
+  {
+    "id": "login",
+    "png": "03-login.png",
+    "vo": "Students and guests sign in to request internet access for a device. No walk to IT for every visitor.",
+    "caption": "Sign in to request temporary internet access"
+  },
+  {
+    "id": "signup",
+    "png": "04-signup.png",
+    "vo": "Create an account, then register the device MAC for the lab or event that needs Wi-Fi. One identity. One device. One approval trail.",
+    "caption": "Register the device MAC"
+  },
+  {
+    "id": "command",
+    "png": "05-command.png",
+    "vo": "On Command Center, operators see who is pending, who is online, and which labs are live.",
+    "caption": "Command Center — who needs access"
+  },
+  {
+    "id": "approvals",
+    "png": "09-approvals.png",
+    "vo": "Staff approve a timed internet session for the event. When the event ends, access expires.",
+    "caption": "Approve a timed session — then it expires"
+  },
+  {
+    "id": "devices",
+    "png": "10-devices.png",
+    "vo": "The device registry keeps every MAC bound to a person and a laboratory.",
+    "caption": "Device registry — MAC bound to identity"
+  },
+  {
+    "id": "events",
+    "png": "11-events.png",
+    "vo": "Events open temporary windows for workshops and competitions.",
+    "caption": "Events — temporary access windows"
+  },
+  {
+    "id": "live",
+    "png": "08-live-traffic.png",
+    "vo": "Live traffic shows bandwidth and session load while the event runs.",
+    "caption": "Live traffic while the event runs"
+  },
+  {
+    "id": "campus",
+    "png": "06-campus.png",
+    "vo": "Smart Campus makes temporary Wi-Fi visible on the map — something you can point at, not a ticket buried in IT.",
+    "caption": "Smart Campus — Wi-Fi you can see"
+  },
+  {
+    "id": "close",
+    "png": "07-topology.png",
+    "vo": "Topology completes the picture — gateway to endpoints, path by path. Wake CampusGrid with Docker, or teach the workflow in the browser. Temporary campus internet for guests and students — granted for the event, gone when it ends.",
+    "caption": "Temporary campus internet — made visible"
+  }
+]

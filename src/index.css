@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --forest-deep: #0b1210;
+  --forest: #121a16;
+  --forest-mid: #1a2a22;
+  --leaf: #2d6a4f;
+  --sage: #7fb090;
+  --mint: #b7d4c2;
+  --canvas: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #14241c;
+  --muted: #5c7266;
+  --line: rgba(20, 36, 28, 0.1);
+  --amber: #c9852d;
+  --rose: #c44b5a;
+  --cyan: var(--sage);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.011em;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: Fraunces, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.font-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 90, 67, 0.35) transparent;
+}
+
+::selection {
+  background: rgba(127, 176, 144, 0.35);
+}
+
+@layer components {
+  .text-ink {
+    color: var(--ink);
+  }
+
+  .text-muted {
+    color: var(--muted);
+  }
+
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .glass-dark {
+    background: rgba(18, 36, 28, 0.82);
+    border: 1px solid rgba(183, 212, 194, 0.18);
+    backdrop-filter: blur(18px);
+  }
+
+  /* Auth/sign-in panels: denser fill so the card never disappears into the aerial */
+  .glass-auth {
+    background: linear-gradient(165deg, rgba(16, 34, 26, 0.94) 0%, rgba(10, 22, 16, 0.92) 100%);
+    border: 1px solid rgba(183, 212, 194, 0.34);
+    backdrop-filter: blur(22px) saturate(1.15);
+    box-shadow:
+      0 28px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(232, 242, 236, 0.08);
+  }
+
+  .field {
+    @apply w-full rounded-xl border px-3 py-2.5 text-sm outline-none transition;
+    border-color: var(--line);
+    background: #f7faf7;
+    color: var(--ink);
+  }
+
+  .field::placeholder {
+    color: #8aa094;
+  }
+
+  .field:focus {
+    border-color: rgba(45, 90, 67, 0.45);
+    box-shadow: 0 0 0 3px rgba(127, 176, 144, 0.2);
+  }
+
+  .auth-shell .field {
+    border-color: rgba(183, 212, 194, 0.18);
+    background: rgba(0, 0, 0, 0.28);
+    color: #eef6f1;
+  }
+
+  .auth-shell .field::placeholder {
+    color: #8aa094;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn;
+    border-color: rgba(45, 90, 67, 0.45);
+    background: var(--leaf);
+    color: #f3faf6;
+  }
+
+  .btn-primary:hover {
+    background: #254c39;
+  }
+
+  .btn-ghost {
+    @apply btn;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(45, 90, 67, 0.35);
+    background: rgba(45, 90, 67, 0.06);
+  }
+
+  .auth-shell .btn-ghost,
+  .sidebar-shell .btn-ghost {
+    border-color: rgba(183, 212, 194, 0.18);
+    color: #d7e8dd;
+  }
+
+  .auth-shell .btn-ghost:hover,
+  .sidebar-shell .btn-ghost:hover {
+    background: rgba(127, 176, 144, 0.12);
+    color: #fff;
+  }
+
+  .btn-danger {
+    @apply btn;
+    border-color: rgba(196, 75, 90, 0.35);
+    background: rgba(196, 75, 90, 0.1);
+    color: #9e3040;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] uppercase;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+
+  .auth-shell .label {
+    color: rgba(183, 212, 194, 0.7);
+  }
+
+  /* Desktop: fixed left rail. Mobile: drawer when .is-open */
+  .sidebar-rail {
+    display: none;
+  }
+
+  .sidebar-rail.is-open {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(10, 20, 14, 0.55);
+  }
+
+  @media (min-width: 768px) {
+    .sidebar-rail,
+    .sidebar-rail.is-open {
+      display: block;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      width: 240px;
+      background: transparent;
+    }
+  }
+
+  .sidebar-shell {
+    background: #121212;
+    color: #e8f2ec;
+    width: 240px;
+    height: 100%;
+    max-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+  }
+
+  .sidebar-shell::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .sidebar-shell::-webkit-scrollbar-thumb {
+    background: rgba(127, 176, 144, 0.55);
+    border-radius: 999px;
+  }
+
+  .sidebar-brand {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1rem 1rem 0.75rem;
+    background: #121212;
+  }
+
+  .sidebar-nav {
+    min-height: min-content;
+  }
+
+  .app-canvas {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  .auth-shell {
+    background: var(--forest-deep);
+    color: #e8f2ec;
+  }
+}
+
+.viewport-frame {
+  position: relative;
+  overflow: hidden;
+  background: #07110d !important;
+  border-color: rgba(183, 212, 194, 0.14) !important;
+  color: #e8f2ec;
+}
+
+.viewport-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 45%, rgba(4, 10, 8, 0.55));
+}
+
+/* Hide Next.js floating Issues / badge chrome in marketing captures */
+nextjs-portal,
+[data-next-badge-root],
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay] {
+  display: none !important;
+}

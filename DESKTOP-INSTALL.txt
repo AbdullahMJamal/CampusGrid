@@ -1,0 +1,24 @@
+CampusGrid — Install on your Windows Desktop
+============================================
+
+1. Download CampusGrid.zip from this chat’s artifacts.
+2. Extract it so you have:
+
+   C:\Users\Abdul\Desktop\CampusGrid
+
+   The zip already contains a top-level folder named CampusGrid.
+   If Windows creates CampusGrid\CampusGrid, move the inner files up one level.
+
+3. Install and start Docker Desktop.
+4. Double-click:
+
+   C:\Users\Abdul\Desktop\CampusGrid\scripts\wake.bat
+
+5. Open http://127.0.0.1:8088
+
+First-boot login (change these in .env before any public deploy):
+  Super Admin:  admin@campusgrid.local / ChangeMeNow!123
+  Lab Incharge: lab@campusgrid.local   / ChangeMeNow!123
+
+Full documentation: open README.md inside the project folder.
+All product copy and documentation are in English.

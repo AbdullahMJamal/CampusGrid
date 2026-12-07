@@ -1,0 +1,32 @@
+[
+  {
+    "id": "problem",
+    "png": "01-landing.png",
+    "vo": "Secure campus Wi-Fi blocks outsiders. Guests at an event cannot connect until IT adds their MAC by hand.",
+    "caption": "Outsiders blocked until IT adds a MAC"
+  },
+  {
+    "id": "fix",
+    "png": "05-command.png",
+    "vo": "CampusGrid is the desk that grants temporary internet access instead. Students and guests request a device. Staff approve a timed session for the event.",
+    "caption": "Request · approve · timed internet access"
+  },
+  {
+    "id": "approve",
+    "png": "09-approvals.png",
+    "vo": "When time is up, access ends.",
+    "caption": "Access expires when the event ends"
+  },
+  {
+    "id": "see",
+    "png": "08-live-traffic.png",
+    "vo": "Command, live traffic, and the campus map stay in sync while the event runs.",
+    "caption": "Visible while the event runs"
+  },
+  {
+    "id": "close",
+    "png": "07-topology.png",
+    "vo": "Temporary campus internet — made visible. CampusGrid.",
+    "caption": "Temporary campus internet — made visible"
+  }
+]
